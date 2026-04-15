@@ -1,7 +1,16 @@
 public enum OrderTypes {
-    REGULAR("Regular"),
-    EXPRESS("Express"),
-    INTERNATIONAL("International");
+    REGULAR("Regular"){
+        @Override
+        public OrderProcessor orderMethod() {return new RegularOrderProcessor();};
+    },
+    EXPRESS("Express"){
+        @Override
+        public OrderProcessor orderMethod() {return new ExpressOrderProcessor();};
+    },
+    INTERNATIONAL("International"){
+        @Override
+        public OrderProcessor orderMethod() {return new InternationalOrderProcessor();};
+    };
 
     private final String displayName;
     OrderTypes(String displayName){
@@ -20,4 +29,6 @@ public enum OrderTypes {
         }
         return null;
     }
+
+    public abstract OrderProcessor orderMethod();
 }

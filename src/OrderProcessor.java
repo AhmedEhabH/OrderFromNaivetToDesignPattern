@@ -1,40 +1,39 @@
-public class OrderProcessor {
-    public void processOrder(String type) {
+public abstract class OrderProcessor {
 
-        if (type.equals("regular")) {
-
-            System.out.println("Validating order data");
-            System.out.println("Calculating total price");
-            System.out.println("Processing payment");
-            System.out.println("Packing items");
-            System.out.println("Shipping with standard delivery");
-            System.out.println("Sending confirmation email");
-            System.out.println("Saving order to database");
-
-        } else if (type.equals("express")) {
-
-            System.out.println("Validating order data");
-            System.out.println("Calculating total price");
-            System.out.println("Processing payment");
-            System.out.println("Packing items with priority handling");
-            System.out.println("Shipping with express delivery");
-            System.out.println("Sending confirmation email");
-            System.out.println("Saving order to database");
-
-        } else if (type.equals("international")) {
-
-            System.out.println("Validating order data + customs check");
-            System.out.println("Calculating total price");
-            System.out.println("Processing payment");
-            System.out.println("Packing items");
-            System.out.println("Shipping with international carrier");
-            System.out.println("Sending international confirmation");
-            System.out.println("Saving order to database");
-
-        } else {
-            System.out.println("Unknown order type");
-        }
-
+    public final void processOrder() {
+        validateOrder();
+        calculateTotal();
+        processPayment();
+        packItems();
+        shipOrder();
+        sendConfirmation();
+        saveOrder();
         System.out.println("==============");
+    }
+
+    public void validateOrder() {
+        System.out.println("Validating order data");
+    }
+
+    public void calculateTotal() {
+        System.out.println("Calculating total price");
+    }
+
+    public void processPayment() {
+        System.out.println("Processing payment");
+    }
+
+    public void packItems() {
+        System.out.println("Packing items");
+    }
+
+    public abstract void shipOrder();
+
+    public void sendConfirmation() {
+        System.out.println("Sending confirmation email");
+    }
+
+    public void saveOrder() {
+        System.out.println("Saving order to database");
     }
 }
